@@ -2,8 +2,15 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finanzas Personales · Dashboard</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finanzas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -235,6 +242,99 @@
     padding: 10px 12px; font-size: 12.5px; color: var(--texto); margin-top: 8px;
   }
 
+  /* Solo movil / Solo desktop */
+  .mobile-only { display: none; }
+  .mov-cards { display: none; }
+  .bottom-nav { display: none; }
+
+  /* ---------- RESPONSIVE MOVIL (<= 768px) ---------- */
+  @media (max-width: 768px) {
+    .desktop-only { display: none !important; }
+    .mobile-only { display: inline-flex; }
+    .wrap { padding: 14px 12px calc(86px + env(safe-area-inset-bottom)); }
+    .topbar { margin-bottom: 12px; gap: 10px; }
+    .brand h1 { font-size: 18px; }
+    .actions { width: 100%; justify-content: flex-end; gap: 8px; }
+    .btn-ghost { min-height: 44px; padding: 9px 12px; font-size: 12.5px; }
+
+    /* Chips horizontales deslizables y filtros avanzados colapsables */
+    .filter-bar { padding: 12px; border-radius: 16px; gap: 10px; }
+    .period-scroll { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+    .period-scroll::-webkit-scrollbar { display: none; }
+    .chip { min-height: 40px; padding: 8px 14px; white-space: nowrap; flex-shrink: 0; }
+    .adv-filters { display: none; flex-direction: column; align-items: stretch !important; gap: 10px; }
+    .adv-filters.open { display: flex; }
+    .ctrl, .field input, .field textarea, .field select { font-size: 16px !important; min-height: 44px; }
+    .swi { margin-left: 0; min-height: 44px; }
+
+    /* KPIs 2x2 compactos en movil */
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; margin-bottom: 14px; }
+    .kpi { padding: 13px 12px; border-radius: 15px; }
+    .kpi-lbl { font-size: 10.5px; }
+    .kpi-ico { width: 26px; height: 26px; font-size: 12px; }
+    .kpi-val { font-size: 20px; }
+    .kpi-sub { font-size: 11px; }
+
+    /* Cuentas */
+    .cta-pill { min-width: 134px; min-height: 64px; padding: 10px 12px; }
+    .cta-pill .cv { font-size: 16px; }
+
+    .card { padding: 15px 14px; border-radius: 16px; }
+    .cat-item { min-height: 46px; padding: 9px 8px; }
+
+    /* Lista de movimientos estilo app bancaria en movil */
+    .tbl-wrap table { display: none; }
+    .mov-cards { display: flex; flex-direction: column; gap: 8px; }
+    .m-card {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding: 12px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--linea);
+    }
+    .m-left { min-width: 0; flex: 1; }
+    .m-title { font-size: 13.5px; font-weight: 600; color: var(--texto); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .m-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; font-size: 11.5px; color: var(--suave); }
+    .m-right { text-align: right; flex-shrink: 0; }
+    .m-usd { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .m-orig { font-size: 11px; color: var(--suave); margin-top: 2px; }
+
+    /* Bottom sheet en modales */
+    .modal-bg { align-items: flex-end; padding: 0; }
+    .modal-card { max-width: 100%; border-radius: 22px 22px 0 0; max-height: 88dvh; padding-bottom: env(safe-area-inset-bottom); }
+    .mp-table { display: none; }
+    .mp-cards { display: flex !important; flex-direction: column; gap: 8px; }
+
+    /* Barra inferior fija estilo app */
+    .bottom-nav {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+      background: var(--card-solid); border-top: 1px solid var(--linea);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 24px rgba(0,0,0,0.22);
+    }
+    .bn-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      min-height: 48px; border: none; background: transparent; color: var(--suave);
+      font-size: 11px; font-weight: 700; border-radius: 12px; transition: color .15s, background .15s;
+    }
+    .bn-btn.on { color: var(--primario); background: var(--primario-soft); }
+  }
+  .mp-cards { display: none; }
+  .mp-card {
+    background: var(--input-bg); border: 1px solid var(--linea); border-radius: 13px; padding: 11px 12px;
+  }
+  .mp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .mp-desc { font-size: 13px; color: var(--texto); line-height: 1.4; word-break: break-word; }
+  .mp-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 11.5px; color: var(--suave); }
+  .mas-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 12px; border-radius: 13px; border: 1px solid var(--linea); background: var(--input-bg);
+    font-size: 14.5px; font-weight: 600; margin-bottom: 8px; min-height: 50px; text-align: left;
+  }
+  .mas-item-izq { display: flex; align-items: center; gap: 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
   /* Tabla Movimientos */
   .tbl-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -256,6 +356,45 @@
 <body>
 
 <div id="tip" class="tip"></div>
+
+<!-- MODAL MÁS (MÓVIL) -->
+<div id="modal-mas" class="modal-bg">
+  <div class="modal-card" style="max-width:460px">
+    <div class="modal-hdr">
+      <h2 style="font-size:17px;font-weight:800">Opciones</h2>
+      <button class="btn-ghost" id="mmas-cerrar">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <button class="mas-item" id="mmas-config" type="button">
+        <span class="mas-item-izq">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Configuración (cuentas y categorías)</span>
+        </span>
+        <span style="color:var(--suave)">›</span>
+      </button>
+      <button class="mas-item" id="mmas-tema" type="button">
+        <span class="mas-item-izq">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="mmas-tema-lbl">Cambiar a modo claro</span>
+        </span>
+        <span style="color:var(--suave)">›</span>
+      </button>
+      <button class="mas-item" id="mmas-guia" type="button">
+        <span class="mas-item-izq">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Guía del Bot</span>
+        </span>
+        <span style="color:var(--suave)">›</span>
+      </button>
+      <button class="mas-item" id="mmas-salir" type="button" style="color:var(--rojo);margin-top:12px">
+        <span class="mas-item-izq">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Cerrar sesión</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL CONFIGURAR CUENTAS -->
 <div id="modal-config" class="modal-bg">
@@ -295,6 +434,26 @@
       <button id="mc-guardar" class="btn-primary">Guardar configuración</button>
     </div>
   </div>
+
+  <!-- BARRA INFERIOR MOVIL -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="bn-btn on" data-nav="resumen" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Resumen</span>
+    </button>
+    <button class="bn-btn" data-nav="movs" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Movimientos</span>
+    </button>
+    <button class="bn-btn" data-nav="deudas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Deudas</span>
+    </button>
+    <button class="bn-btn" data-nav="mas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>Más</span>
+    </button>
+  </nav>
 </div>
 
 <!-- MODAL DETALLE PERSONA -->
@@ -312,6 +471,26 @@
     </div>
     <div id="mp-body" class="modal-body"></div>
   </div>
+
+  <!-- BARRA INFERIOR MOVIL -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="bn-btn on" data-nav="resumen" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Resumen</span>
+    </button>
+    <button class="bn-btn" data-nav="movs" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Movimientos</span>
+    </button>
+    <button class="bn-btn" data-nav="deudas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Deudas</span>
+    </button>
+    <button class="bn-btn" data-nav="mas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>Más</span>
+    </button>
+  </nav>
 </div>
 
 <!-- LOGIN -->
@@ -335,6 +514,26 @@
       <button id="btn-login" class="btn-primary" type="submit">Entrar al Dashboard</button>
     </form>
   </div>
+
+  <!-- BARRA INFERIOR MOVIL -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="bn-btn on" data-nav="resumen" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Resumen</span>
+    </button>
+    <button class="bn-btn" data-nav="movs" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Movimientos</span>
+    </button>
+    <button class="bn-btn" data-nav="deudas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Deudas</span>
+    </button>
+    <button class="bn-btn" data-nav="mas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>Más</span>
+    </button>
+  </nav>
 </div>
 
 <!-- APP -->
@@ -350,14 +549,14 @@
       </div>
     </div>
     <div class="actions">
-      <button class="btn-ghost" id="btn-config">Configuración</button>
-      <button class="btn-ghost" id="btn-tema" title="Cambiar tema">Tema</button>
-      <button class="btn-ghost" id="btn-recargar">Actualizar</button>
-      <button class="btn-ghost" id="btn-salir">Cerrar sesión</button>
+      <button class="btn-ghost desktop-only" id="btn-config">Configuración</button>
+      <button class="btn-ghost desktop-only" id="btn-tema" title="Cambiar tema">Tema</button>
+      <button class="btn-ghost" id="btn-recargar" aria-label="Actualizar">↻ <span class="desktop-only">Actualizar</span></button>
+      <button class="btn-ghost desktop-only" id="btn-salir">Cerrar sesión</button>
     </div>
   </header>
 
-  <nav class="tabs" aria-label="Secciones">
+  <nav class="tabs desktop-only" aria-label="Secciones">
     <button class="tab-btn on" data-tab="dashboard">Dashboard</button>
     <button class="tab-btn" data-tab="guia">Guía del Bot</button>
   </nav>
@@ -365,7 +564,7 @@
   <div id="tab-dashboard">
   <!-- FILTROS -->
   <section class="filter-bar">
-    <div class="filter-row">
+    <div class="filter-row period-scroll">
       <button class="chip" data-p="hoy">Hoy</button>
       <button class="chip" data-p="semana">7 días</button>
       <button class="chip on" data-p="mes">Este mes</button>
@@ -373,10 +572,11 @@
       <button class="chip" data-p="30">30 días</button>
       <button class="chip" data-p="anio">Este año</button>
       <button class="chip" data-p="todo">Todo</button>
+      <button class="chip mobile-only" id="btn-toggle-filtros" type="button">Filtros</button>
+    </div>
+    <div class="filter-row adv-filters" id="adv-filters">
       <input type="date" id="f-desde" class="ctrl" aria-label="Desde">
       <input type="date" id="f-hasta" class="ctrl" aria-label="Hasta">
-    </div>
-    <div class="filter-row">
       <select id="f-tipo" class="ctrl" aria-label="Tipo de movimiento">
         <option value="">Todos los tipos</option>
         <option value="Gasto">Solo Gastos</option>
@@ -436,7 +636,7 @@
       </div>
       <div id="evo-svg" class="svg-evo"></div>
     </div>
-    <div class="card">
+    <div class="card" id="sec-deudas">
       <div class="card-hdr">
         <div>
           <h2>Préstamos y deudas por persona</h2>
@@ -448,7 +648,7 @@
   </section>
 
   <!-- TABLA DE MOVIMIENTOS -->
-  <section class="card">
+  <section class="card" id="sec-movs">
     <div class="card-hdr">
       <div>
         <h2>Movimientos del periodo</h2>
@@ -503,10 +703,30 @@
       </div>
     </section>
   </div>
+
+  <!-- BARRA INFERIOR MOVIL -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="bn-btn on" data-nav="resumen" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Resumen</span>
+    </button>
+    <button class="bn-btn" data-nav="movs" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Movimientos</span>
+    </button>
+    <button class="bn-btn" data-nav="deudas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Deudas</span>
+    </button>
+    <button class="bn-btn" data-nav="mas" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>Más</span>
+    </button>
+  </nav>
 </div>
 
 <script>
-const API_BASE = 'https://n8n-v2-n8n.gm5mw0.easypanel.host/webhook';
+const API_BASE = '/api';
 const F_FECHA=0, F_CUENTA=1, F_CAT=2, F_DESC=3, F_ORIG=4, F_MON=5, F_TASA=6, F_USD=7, F_COMP=8, F_TIPO=9, F_PERS=10, F_HORA=11;
 
 const PALETA_GASTOS = ['#ef4444','#f97316','#eab308','#ec4899','#8b5cf6','#3b82f6','#06b6d4','#64748b'];
@@ -571,6 +791,8 @@ function aplicarTema(t){
   document.documentElement.setAttribute('data-theme', t);
   storeSet('fp_tema', t);
   document.getElementById('btn-tema').textContent = t === 'dark' ? 'Modo claro' : 'Modo oscuro';
+  const lbl = document.getElementById('mmas-tema-lbl');
+  if (lbl) lbl.textContent = t === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
 }
 aplicarTema(storeGet('fp_tema') || 'dark');
 document.getElementById('btn-tema').onclick = () => {
@@ -591,7 +813,7 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
   const btn = document.getElementById('btn-login');
   btn.disabled = true; btn.textContent = 'Verificando...';
   try {
-    const res = await fetch(`${API_BASE}/piloto-login`, {
+    const res = await fetch(`${API_BASE}/login`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ usuario: document.getElementById('inp-user').value.trim(), clave: document.getElementById('inp-pass').value })
     });
@@ -615,7 +837,7 @@ async function cargarDatos(){
   document.getElementById('view-login').style.display = 'none';
   document.getElementById('view-app').style.display = 'block';
   try {
-    const res = await fetch(`${API_BASE}/piloto-datos?token=${encodeURIComponent(tk)}`);
+    const res = await fetch(`${API_BASE}/datos?token=${encodeURIComponent(tk)}`);
     const data = await res.json();
     if (res.status === 401 || !data.ok) { storeDel('fp_token'); return mostrarLogin('Tu sesión expiró. Ingresa nuevamente.'); }
     DATOS = data;
@@ -895,7 +1117,28 @@ function render(){
         <td class="num" style="color:var(--suave)">${(f[F_ORIG]||0).toLocaleString('es-ES',{minimumFractionDigits:2})} ${esc(f[F_MON])}</td>
         <td class="num" style="font-weight:800;color:${t==='Gasto'?'var(--rojo)':(t==='Ingreso'?'var(--verde)':'var(--texto)')}">${fmt(f[F_USD])}</td>
       </tr>`;
-    }).join('')}</tbody></table>` : '<div class="vacio">No hay movimientos que coincidan con estos filtros</div>';
+    }).join('')}</tbody></table>
+    <div class="mov-cards">${vista.map(f => {
+      const t = f[F_TIPO];
+      const cls = t==='Gasto'?'t-gasto':(t==='Ingreso'?'t-ingreso':(t.includes('Cambio')?'t-cambio':'t-deuda'));
+      const col = t==='Gasto'?'var(--rojo)':(t==='Ingreso'?'var(--verde)':'var(--texto)');
+      return `<div class="m-card">
+        <div class="m-left">
+          <div class="m-title">${esc(f[F_DESC]||f[F_CAT])}</div>
+          <div class="m-meta">
+            <span class="tag ${cls}">${esc(t)}</span>
+            <span>${esc(f[F_CAT])}</span>
+            ${f[F_CUENTA]&&f[F_CUENTA]!=='-'?`<span>· ${esc(f[F_CUENTA])}</span>`:''}
+            ${f[F_PERS]&&f[F_PERS]!=='-'?`<span>· ${esc(f[F_PERS])}</span>`:''}
+            <span>· ${fechaLarga(f[F_FECHA])}</span>
+          </div>
+        </div>
+        <div class="m-right">
+          <div class="m-usd" style="color:${col}">${fmt(f[F_USD])}</div>
+          <div class="m-orig">${(f[F_ORIG]||0).toLocaleString('es-ES',{minimumFractionDigits:2})} ${esc(f[F_MON])}</div>
+        </div>
+      </div>`;
+    }).join('')}</div>` : '<div class="vacio">No hay movimientos que coincidan con estos filtros</div>';
 
   // Eventos dinamicos
   document.querySelectorAll('.cta-pill').forEach(el => el.onclick = () => {
@@ -954,7 +1197,7 @@ function abrirDetallePersona(persona){
   document.getElementById('mp-titulo').textContent = persona;
   const txtEstado = saldo > 0.01 ? `Te debe ${fmt(saldo)}` : (saldo < -0.01 ? `Le debes ${fmt(-saldo)}` : 'Están en cero');
   document.getElementById('mp-sub').innerHTML = `<b style="color:${saldo>=0?'var(--verde)':'var(--rojo)'}">${txtEstado}</b> · ${items.length} movimientos`;
-  document.getElementById('mp-body').innerHTML = items.length ? `<table>
+  document.getElementById('mp-body').innerHTML = items.length ? `<table class="mp-table">
     <thead><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th class="num">Movimiento</th><th class="num">Saldo</th></tr></thead>
     <tbody>${items.map(x => `<tr>
       <td style="white-space:nowrap">${fechaLarga(x.f[F_FECHA])}</td>
@@ -962,7 +1205,18 @@ function abrirDetallePersona(persona){
       <td style="font-size:12.5px">${esc(x.f[F_DESC])}</td>
       <td class="num" style="font-weight:700;color:${x.ef>=0?'var(--verde)':'var(--rojo)'}">${x.ef>=0?'+':'−'}${fmt(Math.abs(x.ef))}</td>
       <td class="num" style="font-weight:800">${fmt(x.saldo)}</td>
-    </tr>`).join('')}</tbody></table>` : '<div class="vacio">Sin movimientos</div>';
+    </tr>`).join('')}</tbody></table>
+    <div class="mp-cards">${items.map(x => `<div class="mp-card">
+      <div class="mp-top">
+        <span class="tag ${x.ef>=0?'t-ingreso':'t-gasto'}">${esc(x.f[F_TIPO])}</span>
+        <span style="font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums;color:${x.ef>=0?'var(--verde)':'var(--rojo)'}">${x.ef>=0?'+':'−'}${fmt(Math.abs(x.ef))}</span>
+      </div>
+      <div class="mp-desc">${esc(x.f[F_DESC])}</div>
+      <div class="mp-foot">
+        <span>${fechaLarga(x.f[F_FECHA])}</span>
+        <span>Saldo: <b style="color:var(--texto)">${fmt(x.saldo)}</b></span>
+      </div>
+    </div>`).join('')}</div>` : '<div class="vacio">Sin movimientos</div>';
 
   document.getElementById('mp-filtrar').onclick = () => {
     document.getElementById('modal-persona').style.display = 'none';
@@ -1006,7 +1260,7 @@ document.getElementById('mc-guardar').onclick = async () => {
   }
   btn.disabled = true; btn.textContent = 'Guardando...';
   try {
-    const res = await fetch(`${API_BASE}/piloto-config`, {
+    const res = await fetch(`${API_BASE}/config`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token: storeGet('fp_token'), moneda_base: moneda, cuentas, categorias_gasto: catGasto, categorias_ingreso: catIngreso })
@@ -1030,6 +1284,54 @@ document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
   document.getElementById('tab-dashboard').style.display = b.dataset.tab === 'dashboard' ? 'block' : 'none';
   document.getElementById('tab-guia').style.display = b.dataset.tab === 'guia' ? 'block' : 'none';
 });
+
+const btnTog = document.getElementById('btn-toggle-filtros');
+if (btnTog) btnTog.onclick = () => {
+  const adv = document.getElementById('adv-filters');
+  adv.classList.toggle('open');
+  btnTog.classList.toggle('on', adv.classList.contains('open'));
+};
+
+document.querySelectorAll('.bn-btn').forEach(b => b.onclick = () => {
+  const nav = b.dataset.nav;
+  if (nav === 'mas') {
+    document.getElementById('modal-mas').style.display = 'flex';
+    return;
+  }
+  document.querySelectorAll('.bn-btn').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('tab-guia').style.display = 'none';
+  document.getElementById('tab-dashboard').style.display = 'block';
+  if (nav === 'resumen') window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (nav === 'movs') document.getElementById('sec-movs')?.scrollIntoView({ behavior: 'smooth' });
+  if (nav === 'deudas') document.getElementById('sec-deudas')?.scrollIntoView({ behavior: 'smooth' });
+});
+
+document.getElementById('mmas-cerrar').onclick = () => { document.getElementById('modal-mas').style.display = 'none'; };
+document.getElementById('modal-mas').onclick = e => { if (e.target.id === 'modal-mas') e.target.style.display = 'none'; };
+document.getElementById('mmas-config').onclick = () => {
+  document.getElementById('modal-mas').style.display = 'none';
+  document.getElementById('btn-config').click();
+};
+document.getElementById('mmas-tema').onclick = () => {
+  document.getElementById('btn-tema').click();
+};
+document.getElementById('mmas-guia').onclick = () => {
+  document.getElementById('modal-mas').style.display = 'none';
+  document.getElementById('tab-dashboard').style.display = 'none';
+  document.getElementById('tab-guia').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+document.getElementById('mmas-salir').onclick = () => {
+  document.getElementById('modal-mas').style.display = 'none';
+  storeDel('fp_token');
+  mostrarLogin();
+};
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
 
 cargarDatos();
 </script>
